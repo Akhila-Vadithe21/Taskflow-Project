@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow – Tasks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="app-body">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">⚡</div>
+      <span>TaskFlow</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">◈</span> Dashboard
+      </a>
+      <a href="projects.html" class="nav-item">
+        <span class="nav-icon">◰</span> Projects
+      </a>
+      <a href="tasks.html" class="nav-item active">
+        <span class="nav-icon">◻</span> Tasks
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="user-avatar" id="user-avatar">U</div>
+        <div>
+          <div class="user-name" id="sidebar-name">Loading...</div>
+          <div class="user-role" id="sidebar-role">—</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logoutUser()">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Tasks</h1>
+        <p class="page-sub">Track and manage all tasks</p>
+      </div>
+      <button class="btn-primary small" id="add-task-btn" onclick="openTaskModal()" style="display:none">
+        + New Task
+      </button>
+    </header>
+
+    <!-- Kanban board -->
+    <div class="kanban-board">
+      <div class="kanban-col">
+        <div class="kanban-header todo">
+          <span>To Do</span>
+          <span class="kanban-count" id="count-todo">0</span>
+        </div>
+        <div class="kanban-cards" id="col-todo"></div>
+      </div>
+      <div class="kanban-col">
+        <div class="kanban-header inprogress">
+          <span>In Progress</span>
+          <span class="kanban-count" id="count-inprogress">0</span>
+        </div>
+        <div class="kanban-cards" id="col-inprogress"></div>
+      </div>
+      <div class="kanban-col">
+        <div class="kanban-header review">
+          <span>In Review</span>
+          <span class="kanban-count" id="count-review">0</span>
+        </div>
+        <div class="kanban-cards" id="col-review"></div>
+      </div>
+      <div class="kanban-col">
+        <div class="kanban-header done">
+          <span>Done</span>
+          <span class="kanban-count" id="count-done">0</span>
+        </div>
+        <div class="kanban-cards" id="col-done"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Task Modal -->
+  <div id="task-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="task-modal-title">New Task</h3>
+        <button class="modal-close" onclick="closeTaskModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="task-modal-error" class="error-banner hidden"></div>
+        <div class="form-group">
+          <label>Task Title *</label>
+          <input type="text" id="task-title" placeholder="e.g. Design homepage" />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="task-desc" placeholder="Details about this task..." rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Project</label>
+            <select id="task-project">
+              <option value="">Select project</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="task-status">
+              <option value="todo">To Do</option>
+              <option value="inprogress">In Progress</option>
+              <option value="review">In Review</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Priority</label>
+            <select id="task-priority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Due Date</label>
+            <input type="date" id="task-due" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeTaskModal()">Cancel</button>
+        <button class="btn-primary" onclick="saveTask()">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/tasks.js"></script>
+</body>
+</html>

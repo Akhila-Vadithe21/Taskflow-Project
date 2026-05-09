@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow – Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="app-body">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">⚡</div>
+      <span>TaskFlow</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active">
+        <span class="nav-icon">◈</span> Dashboard
+      </a>
+      <a href="projects.html" class="nav-item">
+        <span class="nav-icon">◰</span> Projects
+      </a>
+      <a href="tasks.html" class="nav-item">
+        <span class="nav-icon">◻</span> Tasks
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-chip" id="user-chip">
+        <div class="user-avatar" id="user-avatar">U</div>
+        <div>
+          <div class="user-name" id="sidebar-name">Loading...</div>
+          <div class="user-role" id="sidebar-role">—</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logoutUser()">Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub" id="greeting">Good day!</p>
+      </div>
+      <div class="header-actions" id="admin-actions" style="display:none">
+        <a href="projects.html" class="btn-primary small">+ New Project</a>
+      </div>
+    </header>
+
+    <!-- Stats cards -->
+    <div class="stats-grid">
+      <div class="stat-card" style="--accent:#6EE7B7">
+        <div class="stat-label">Total Projects</div>
+        <div class="stat-value" id="stat-projects">—</div>
+        <div class="stat-icon">◰</div>
+      </div>
+      <div class="stat-card" style="--accent:#93C5FD">
+        <div class="stat-label">Total Tasks</div>
+        <div class="stat-value" id="stat-tasks">—</div>
+        <div class="stat-icon">◻</div>
+      </div>
+      <div class="stat-card" style="--accent:#FCD34D">
+        <div class="stat-label">In Progress</div>
+        <div class="stat-value" id="stat-inprogress">—</div>
+        <div class="stat-icon">◑</div>
+      </div>
+      <div class="stat-card" style="--accent:#F9A8D4">
+        <div class="stat-label">Completed</div>
+        <div class="stat-value" id="stat-done">—</div>
+        <div class="stat-icon">◉</div>
+      </div>
+    </div>
+
+    <!-- Charts + Recent -->
+    <div class="dashboard-grid">
+      <div class="card">
+        <h3 class="card-title">Task Status Breakdown</h3>
+        <div class="chart-wrap">
+          <canvas id="statusChart" width="260" height="260"></canvas>
+          <div class="chart-legend" id="chart-legend"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Recent Tasks</h3>
+        <div id="recent-tasks" class="task-list-mini">
+          <div class="loading-pulse">Loading...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Projects -->
+    <div class="card mt-24">
+      <h3 class="card-title">Recent Projects</h3>
+      <div id="recent-projects" class="project-list-mini">
+        <div class="loading-pulse">Loading...</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

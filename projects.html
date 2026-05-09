@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow – Projects</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="app-body">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">⚡</div>
+      <span>TaskFlow</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">◈</span> Dashboard
+      </a>
+      <a href="projects.html" class="nav-item active">
+        <span class="nav-icon">◰</span> Projects
+      </a>
+      <a href="tasks.html" class="nav-item">
+        <span class="nav-icon">◻</span> Tasks
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="user-avatar" id="user-avatar">U</div>
+        <div>
+          <div class="user-name" id="sidebar-name">Loading...</div>
+          <div class="user-role" id="sidebar-role">—</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logoutUser()">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Projects</h1>
+        <p class="page-sub">Manage all your projects</p>
+      </div>
+      <button class="btn-primary small" id="add-project-btn" onclick="openProjectModal()" style="display:none">
+        + New Project
+      </button>
+    </header>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <input type="text" id="search-projects" placeholder="Search projects..." oninput="filterProjects()" />
+      <select id="filter-status" onchange="filterProjects()">
+        <option value="">All Status</option>
+        <option value="active">Active</option>
+        <option value="completed">Completed</option>
+        <option value="on-hold">On Hold</option>
+      </select>
+    </div>
+
+    <div id="projects-grid" class="projects-grid">
+      <div class="loading-pulse">Loading projects...</div>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div id="project-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">New Project</h3>
+        <button class="modal-close" onclick="closeProjectModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="modal-error" class="error-banner hidden"></div>
+        <div class="form-group">
+          <label>Project Name *</label>
+          <input type="text" id="proj-name" placeholder="e.g. Website Redesign" />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="proj-desc" placeholder="What's this project about?" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Status</label>
+            <select id="proj-status">
+              <option value="active">Active</option>
+              <option value="on-hold">On Hold</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Deadline</label>
+            <input type="date" id="proj-deadline" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Priority</label>
+          <select id="proj-priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeProjectModal()">Cancel</button>
+        <button class="btn-primary" onclick="saveProject()">Save Project</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/projects.js"></script>
+</body>
+</html>
